@@ -219,7 +219,7 @@ const __handler = async (req) => {
 };
 
 // ---- request guard: only this site's own page may call this function ----
-const __OOK = (typeof process !== "undefined" && process.env && process.env.OO_KEY) || "c6ca96329d6369503e578bd9";
+const __OOK = (typeof process !== "undefined" && process.env && process.env.OO_KEY) || "3b6771244b21d08a04f5c6b3";
 const __nf = () => new Response("Not found", { status: 404, headers: { "content-type": "text/plain" } });
 function __guard(req) {
   if (req.headers.get("x-oo") !== __OOK) return __nf();

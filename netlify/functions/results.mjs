@@ -14,12 +14,12 @@ const STOP = new Set([
   "the", "de", "la", "el", "club", "calcio", "cp", "fsv", "tsv", "vfb", "vfl", "sv", "bk", "if", "ik",
 ]);
 const GENERIC = new Set(["city", "united", "town", "rovers", "athletic", "real", "sporting", "dynamo", "dinamo", "juniors", "academy", "county", "wanderers", "albion", "rangers", "olympic", "olympique", "sparta", "central", "north", "south", "east", "west", "saint", "santa", "deportivo", "deportes", "atletico", "racing", "inter", "internacional", "sport", "stadium", "utd"]);
-const ALIAS = { wolves: "wolverhampton", spurs: "tottenham", utd: "united", man: "manchester", psg: "paris", gladbach: "monchengladbach", st: "saint", cologne: "koln", praha: "prague", prag: "prague", brondby: "broendby", munchen: "munich", koeln: "koln" };
+const ALIAS = { dinamo: "dynamo", kauno: "kaunas", wolves: "wolverhampton", spurs: "tottenham", utd: "united", man: "manchester", psg: "paris", gladbach: "monchengladbach", st: "saint", cologne: "koln", praha: "prague", prag: "prague", brondby: "broendby", munchen: "munich", koeln: "koln" };
 const MARK = /^(women|w|u\d{2}|ii|iii|b|res|reserves|youth)$/;
 // mutating calls reserve / youth sides "II", betPawa calls them "B" or "U23": treat them as one kind. Women stay separate.
 const markClass = (t) => (/^(women|w)$/.test(t) ? "w" : "r");
 function parts(name) {
-  let raw = String(name || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").split(" ").filter(Boolean).map((t) => ALIAS[t] || t);
+  let raw = String(name || "").replace(/['`\u2018\u2019\u00b4]/g, "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").split(" ").filter(Boolean).map((t) => ALIAS[t] || t);
   // "f b c" / "F.B.C." -> "fbc" (otherwise the lone "b" is read as a reserve-team mark)
   const joined = [];
   for (let i = 0; i < raw.length; i++) {
@@ -128,7 +128,7 @@ const __handler = async (req) => {
 };
 
 // ---- request guard: only this site's own page may call this function ----
-const __OOK = (typeof process !== "undefined" && process.env && process.env.OO_KEY) || "c6ca96329d6369503e578bd9";
+const __OOK = (typeof process !== "undefined" && process.env && process.env.OO_KEY) || "3b6771244b21d08a04f5c6b3";
 const __nf = () => new Response("Not found", { status: 404, headers: { "content-type": "text/plain" } });
 function __guard(req) {
   if (req.headers.get("x-oo") !== __OOK) return __nf();
