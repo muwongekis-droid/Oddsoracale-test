@@ -53,12 +53,12 @@ async function r2(c, method, key, query, body) {
   } finally { clearTimeout(t); }
 }
 
-const OKKEY = /^(v1\/)?(days|backups|ping)\/[A-Za-z0-9._\/-]{1,150}$/;
+const OKKEY = /^(v1\/)?(days|backups|ping|close)\/[A-Za-z0-9._\/-]{1,150}$/;
 const OKPFX = /^[A-Za-z0-9._\/-]{0,100}$/;
 const MAXBODY = 5.5 * 1024 * 1024;
 
 // ---- request guard: only this site's own page may call this function ----
-const __OOK = (typeof process !== "undefined" && process.env && process.env.OO_KEY) || "3b6771244b21d08a04f5c6b3";
+const __OOK = (typeof process !== "undefined" && process.env && process.env.OO_KEY) || "c6ca96329d6369503e578bd9";
 const __nf = () => new Response("Not found", { status: 404, headers: { "content-type": "text/plain" } });
 function __guard(req) {
   if (req.headers.get("x-oo") !== __OOK) return __nf();
